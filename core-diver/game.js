@@ -355,7 +355,7 @@ function tapDig(sx, sy) {
   burst(VW / 2, hy + 4, 6, shift(E.LAYERS[curLayer].col[2], hue), 220, 0.6, 3.5);
   floater(sx + rand(-10, 10), sy - 10, "+" + fmt(earned), "#ffe08a", 22);
   Snd.tap();
-  if (S.tut === 0 && S.stats.taps >= 8) S.tut = 1;
+  if (S.tut === 0 && S.stats.taps >= 10) S.tut = 1;
 }
 
 function spawnItem() {
@@ -534,6 +534,43 @@ function updateHud() {
   $("boostTxt").textContent = S.boostT > 0 ? fmtTime(S.boostT) : "Speed";
 }
 
+
+// ---------------------------------------------------------------------------
+// Goals: step-by-step objectives for new players, then "next layer" forever
+// ---------------------------------------------------------------------------
+const robotCount = () => S.gens.reduce((a, b) => a + b, 0);
+const panelWhere = () => (window.innerHeight > window.innerWidth ? "below" : "on the right");
+const GOALS = [
+  { text: () => `Tap the rock to dig <b>${Math.min(S.stats.taps, 10)}/10</b>`, prog: () => S.stats.taps / 10, done: () => S.stats.taps >= 10 },
+  { text: () => `Hire a robot in the <b>Robots</b> panel ${panelWhere()}`, prog: () => Math.min(1, S.money / 15), done: () => robotCount() > 0 },
+  { text: () => `Tap a <b>glowing circle</b> in the wall to find a relic`, prog: () => 0, done: () => Object.keys(S.relics).length > 0 },
+  { text: () => `Build a crew: hire 10 robots <b>${Math.min(robotCount(), 10)}/10</b>`, prog: () => robotCount() / 10, done: () => robotCount() >= 10 },
+  { text: () => `Buy an upgrade in the <b>Upgrades</b> tab`, prog: () => 0, done: () => Object.values(S.ups).some((v) => v > 0) },
+];
+const GOAL_GEMS = 2;
+function updateGoal() {
+  const el = $("goal"), txt = $("goalTxt"), fill = $("goalFill");
+  let g = S.goal | 0;
+  if (g < GOALS.length && GOALS[g].done()) {
+    S.goal = ++g; S.gems += GOAL_GEMS; Snd.coin(); save();
+    toast(`Goal complete! +${GOAL_GEMS} gems`);
+    el.classList.add("done"); setTimeout(() => el.classList.remove("done"), 900);
+  }
+  let html, prog;
+  if (coreState) { html = `<b>You reached the core!</b> Crack open the egg`; prog = 1; }
+  else if (g < GOALS.length) { html = `<span style="opacity:.7">Goal ${g + 1}/${GOALS.length}:</span> ${GOALS[g].text()}`; prog = GOALS[g].prog(); }
+  else {
+    const L = curLayer, next = L + 1, end = E.LAYER_START[L] + E.LAYERS[L].len;
+    const left = Math.max(0, end - S.depth), p = 1 - left / E.LAYERS[L].len;
+    html = next < E.LAYERS.length
+      ? `Next: <b>${E.LAYERS[next].name}</b> · ${fmt(Math.ceil(left))} m to go`
+      : `Final stretch: <b>the Planet's Core</b> · ${fmt(Math.ceil(left))} m to go`;
+    prog = p;
+  }
+  if (txt.innerHTML !== html) txt.innerHTML = html;
+  fill.style.width = `${Math.max(0, Math.min(1, prog)) * 100}%`;
+}
+
 // ---------------------------------------------------------------------------
 // Shop panel
 // ---------------------------------------------------------------------------
@@ -680,7 +717,7 @@ function update(dt) {
   camY += (target - camY) * Math.min(1, dt * 6);
   S.stats.maxDepth = Math.max(S.stats.maxDepth, S.depth);
 
-  if ((uiTimer += dt) > 0.2) { uiTimer = 0; updateHud(); updateList(); }
+  if ((uiTimer += dt) > 0.2) { uiTimer = 0; updateHud(); updateList(); updateGoal(); }
   if ((saveTimer += dt) > 5) { saveTimer = 0; save(); }
 }
 
@@ -968,7 +1005,8 @@ async function boot() {
   buildPatterns();
   curLayer = E.layerAt(Math.min(S.depth, E.CORE_DEPTH - 0.001));
   camY = headY() - VH * 0.56;
-  refreshPanel(true); updateHud();
+  refreshPanel(true); updateHud(); updateGoal();
+  if (S.planet === 0 && S.depth === 0 && !S.stats.taps) showBanner("YOUR MISSION", "Dig to the planet's core", "Something is alive down there...", 5);
   SDK.onSettings(() => Snd.apply());
   SDK.loadingStop();
   SDK.gameplayStart();

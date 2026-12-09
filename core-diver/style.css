@@ -41,7 +41,15 @@ button { font-family: inherit; cursor: pointer; border: 0; color: #fff; }
 .ico-gift { width: 26px; height: 22px; background: linear-gradient(90deg, transparent 42%, #ffe36e 42%, #ffe36e 58%, transparent 58%), linear-gradient(#fff 0 0); border-radius: 4px; display: block; margin-bottom: 2px; }
 @keyframes bob { 50% { transform: translateY(-5px); } }
 
-#banner { position: absolute; left: 0; right: 0; top: 24%; text-align: center; pointer-events: none; opacity: 0; transition: opacity .4s, transform .4s; transform: scale(.8); }
+#goal { position: absolute; top: clamp(66px, 11vmin, 90px); left: 50%; transform: translateX(-50%); max-width: calc(100% - 170px); min-width: 220px;
+  background: rgba(10,6,24,.78); border: 2px solid rgba(255,224,138,.45); border-radius: 14px; padding: 7px 14px 8px; text-align: center; pointer-events: none; }
+#goalTxt { font-size: clamp(12px, 2.3vmin, 16px); font-weight: bold; line-height: 1.25; }
+#goalTxt b { color: #ffe08a; }
+.gbar { height: 5px; background: rgba(255,255,255,.12); border-radius: 3px; margin-top: 6px; overflow: hidden; }
+.gbar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #ffc21f, #ff7a1f); transition: width .3s; }
+#goal.done { border-color: #2fd185; }
+@media (orientation: portrait) { #goal { max-width: calc(100% - 24px); top: 62px; } #sideBtns { top: 58%; } }
+#banner { position: absolute; left: 0; right: 0; top: 30%; text-align: center; pointer-events: none; opacity: 0; transition: opacity .4s, transform .4s; transform: scale(.8); }
 #banner.show { opacity: 1; transform: scale(1); }
 #banner .t1 { font-size: clamp(13px, 2.4vmin, 18px); font-weight: bold; letter-spacing: 3px; color: #ffe08a; text-shadow: 0 2px 0 #000; }
 #banner .t2 { font-size: clamp(30px, 7vmin, 60px); font-weight: 900; text-shadow: 0 4px 0 rgba(0,0,0,.55); }
