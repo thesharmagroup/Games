@@ -1,0 +1,27 @@
+<!DOCTYPE html><html><body style="margin:0"><canvas id="c"></canvas><script>
+const q=new URLSearchParams(location.search), W=+q.get('w'), H=+q.get('h');
+const c=document.getElementById('c'); c.width=W; c.height=H; const x=c.getContext('2d');
+const g=x.createLinearGradient(0,0,0,H); g.addColorStop(0,'#160d3a'); g.addColorStop(1,'#4a1a5e'); x.fillStyle=g; x.fillRect(0,0,W,H);
+let s=7; const r=()=>(s=(s*16807)%2147483647)/2147483647;
+for(let i=0;i<W*H/2500;i++){x.globalAlpha=r()*.8+.2;x.fillStyle='#fff';x.fillRect(r()*W,r()*H,r()*3+1,r()*3+1)} x.globalAlpha=1;
+const m=Math.min(W,H);
+function planet(px,py,pr,a,b,ring){const gl=x.createRadialGradient(px,py,pr*.8,px,py,pr*1.8);gl.addColorStop(0,a+'66');gl.addColorStop(1,a+'00');x.fillStyle=gl;x.beginPath();x.arc(px,py,pr*1.8,0,7);x.fill();
+ const gg=x.createRadialGradient(px-pr*.35,py-pr*.35,pr*.1,px,py,pr);gg.addColorStop(0,a);gg.addColorStop(1,b);x.fillStyle=gg;x.beginPath();x.arc(px,py,pr,0,7);x.fill();
+ x.fillStyle='rgba(0,0,0,.15)';for(let i=0;i<3;i++){x.beginPath();x.arc(px+Math.cos(i*2.1)*pr*.45,py+Math.sin(i*2.1)*pr*.4,pr*(.16-i*.03),0,7);x.fill()}
+ if(ring){x.strokeStyle='rgba(255,255,255,.5)';x.lineWidth=pr*.08;x.beginPath();x.ellipse(px,py,pr*1.45,pr*.35,-.35,0,7);x.stroke()}}
+planet(W*.22,H*.78,m*.2,'#ff7aa8','#a8326b');
+planet(W*.8,H*.32,m*.13,'#6fd3ff','#2a5fb0',true);
+planet(W*.12,H*.18,m*.07,'#ffc857','#b8641e');
+// comet with trail from pink planet to blue
+const sx=W*.38,sy=H*.66,ex=W*.62,ey=H*.44;
+for(let i=0;i<30;i++){const f=i/30;x.globalAlpha=f*.85;x.fillStyle='#ffd23f';x.beginPath();x.arc(sx+(ex-sx)*f,sy+(ey-sy)*f,m*(.008+f*.025),0,7);x.fill()}
+x.globalAlpha=1;x.shadowColor='#ffd23f';x.shadowBlur=m*.06;x.fillStyle='#fff6c8';x.beginPath();x.arc(ex,ey,m*.04,0,7);x.fill();x.shadowBlur=0;
+function star(px,py,pr){x.fillStyle='#ffe36e';x.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,d=i%2?pr*.45:pr;x.lineTo(px+Math.cos(a)*d,py+Math.sin(a)*d)}x.fill()}
+star(W*.55,H*.6,m*.03);star(W*.7,H*.62,m*.022);star(W*.45,H*.4,m*.018);
+// title
+const fs=m*(W>H?.2:W<H?.17:.19); x.font=`900 ${fs}px "Trebuchet MS",Arial Black,sans-serif`;x.textAlign='center';x.textBaseline='middle';
+const ty=W<H?H*.14:H*.17;
+for(const [t,yy] of W<H?[['ORBIT',ty],['LEAP',ty+fs*1.05]]:[['ORBIT LEAP',ty]]){
+ x.lineWidth=fs*.14;x.strokeStyle='#2a0f52';x.lineJoin='round';x.strokeText(t,W/2,yy);
+ const tg=x.createLinearGradient(0,yy-fs/2,0,yy+fs/2);tg.addColorStop(0,'#fff3a0');tg.addColorStop(1,'#ff9a3c');x.fillStyle=tg;x.fillText(t,W/2,yy)}
+</script></body></html>
