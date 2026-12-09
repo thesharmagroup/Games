@@ -1,5 +1,19 @@
 # Games for CrazyGames
 
+## Core Diver (`core-diver/`)
+An idle digging game. You drill down through 11 strange layers (Crystal Caves, the Lost City,
+the Fungus Kingdom…) and hire robot miners. You tap relics out of the walls for permanent bonuses,
+and at the planet's core an egg hatches into a Star Whale that carries you to the next planet,
+which is faster every time. Robots keep digging while you're away, and there's a daily gift
+with a streak. All art and sound are generated in code.
+
+- Upload: `dist/core-diver.zip` (about 25 KB). Covers: `core-diver/marketing/`.
+- Pacing: `node tools/balance-sim.js [tapsPerSec] [planet]` simulates a player
+  (new layer roughly every 10 minutes in the first hour; core after about 6 hours of active play).
+- Rebuild covers: serve `core-diver/` on port 8766, then run `node tools/core-diver-covers.js`.
+- Full Launch: set `CONFIG.rewardedAds = true` in `core-diver/game.js` to turn on the
+  "watch an ad" option for 2x speed and for doubling offline earnings.
+
 ## Orbit Leap (`orbit-leap/`)
 One-tap arcade game: orbit a planet, tap to leap to the next one, collect stars, unlock skins.
 All art and sound are made in code, so you own everything. Upload: `dist/orbit-leap.zip` (about 12 KB).

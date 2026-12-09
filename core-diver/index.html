@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Core Diver</title>
+<!-- CrazyGames SDK v3: must load before game code -->
+<script src="https://sdk.crazygames.com/crazygames-sdk-v3.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <div id="view">
+    <canvas id="world"></canvas>
+    <div id="hud">
+      <div class="hud-left">
+        <div class="pill"><i class="coin"></i><span id="money">0</span></div>
+        <div class="rate" id="rate">0 /s</div>
+      </div>
+      <div class="hud-center">
+        <div id="depth">0 m</div>
+        <div id="layerName">Topsoil</div>
+      </div>
+      <div class="hud-right">
+        <div class="pill"><i class="gem"></i><span id="gems">0</span></div>
+        <button id="muteBtn" class="icon-btn" aria-label="Sound on/off"></button>
+      </div>
+    </div>
+    <div id="sideBtns">
+      <button id="giftBtn" class="side-btn gift hidden"><i class="ico-gift"></i><span>Gift</span></button>
+      <button id="boostBtn" class="side-btn boost"><b>2x</b><span id="boostTxt">Speed</span></button>
+    </div>
+    <div id="banner"></div>
+    <div id="toast"></div>
+  </div>
+  <div id="panel">
+    <div id="tabs">
+      <button data-tab="robots" class="active">Robots</button>
+      <button data-tab="upgrades">Upgrades</button>
+      <button data-tab="relics">Relics <span id="relicCount"></span></button>
+    </div>
+    <div id="buyAmt"><button data-n="1" class="active">x1</button><button data-n="10">x10</button><button data-n="max">MAX</button></div>
+    <div id="list"></div>
+  </div>
+</div>
+<div id="modal" class="hidden"><div class="card"><div id="modalBody"></div><div id="modalBtns"></div></div></div>
+<script src="economy.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
