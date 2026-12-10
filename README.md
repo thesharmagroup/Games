@@ -1,5 +1,16 @@
 # Games for CrazyGames
 
+## Ludo Utsav (`ludo-utsav/`)
+Festive Ludo with a Diwali look: diya lamps on safe squares, rangoli yards, marigold garlands.
+- Play against 1–3 computer players (Easy or Smart) or with friends on the same device (2–4 players).
+- Classic rules: a 6 brings a token out and gives another roll, three 6s in a row lose the turn,
+  a capture sends the token back to its yard and gives a bonus roll, the exact number is needed to finish.
+  An optional Quick game mode starts tokens on the board.
+- Coins from wins and captures (+100 for the first win of each day) unlock the Holi and Royal Palace board themes.
+- Upload: `dist/ludo-utsav.zip`. Covers: `ludo-utsav/marketing/` (rebuild with `node tools/ludo-utsav-covers.js`
+  while serving `ludo-utsav/` on port 8767).
+- Full Launch: set `CONFIG.rewardedAds = true` in `ludo-utsav/game.js` for the "Double coins" ad button.
+
 ## Core Diver (`core-diver/`)
 An idle digging game. You drill down through 11 strange layers (Crystal Caves, the Lost City,
 the Fungus Kingdom…) and hire robot miners. You tap relics out of the walls for permanent bonuses,
