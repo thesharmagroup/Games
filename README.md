@@ -16,8 +16,11 @@ Festive Ludo with a Diwali look: diya lamps on safe squares, rangoli yards, mari
   a capture sends the token back to its yard and gives a bonus roll, the exact number is needed to finish.
   An optional Quick game mode starts tokens on the board.
 - Coins from wins and captures (+100 for the first win of each day) unlock the Holi and Royal Palace board themes.
-- Upload: `dist/ludo-utsav.zip`. Covers: `ludo-utsav/marketing/` (rebuild with `node tools/ludo-utsav-covers.js`
-  while serving `ludo-utsav/` on port 8767).
+- New players land straight in a match: a pointing hand and speech bubbles teach rolling and moving,
+  and their first roll is a 6. Returning players get the setup card (one click to play).
+- Music (tanpura, plucked strings, tabla in raag Bhupali) and all sound effects are synthesized in code.
+- Upload: `dist/single/ludo-utsav/index.html` (one file; the portal does not take zips). Covers and videos:
+  `ludo-utsav/marketing/` (rebuild covers with `node tools/ludo-utsav-covers.js` while serving `ludo-utsav/` on port 8767).
 - Full Launch: set `CONFIG.rewardedAds = true` in `ludo-utsav/game.js` for the "Double coins" ad button.
 
 ## Core Diver (`core-diver/`)

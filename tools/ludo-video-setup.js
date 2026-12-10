@@ -1,7 +1,7 @@
 (() => {
   const L = window.__lu, s = L.save();
   s.setup = { mode: 'cpu', players: 4, level: 'smart', quick: false };
-  document.getElementById('playBtn').click();
+  s.tut = 1; s.games = Math.max(1, s.games); L.newMatch();
   const G = L.G;
   const pos = { blue: [6, 22, -1, 52], red: [10, 31, -1, -1], green: [2, 18, 40, -1], yellow: [15, -1, -1, 54] };
   G.players.forEach(pl => pl.tokens = pos[pl.color].slice());
