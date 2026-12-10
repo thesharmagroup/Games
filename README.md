@@ -1,5 +1,14 @@
 # Games for CrazyGames
 
+## Snakes & Ladders Utsav (`snakes-ladders/`)
+The sister game to Ludo Utsav: classic Snakes & Ladders with hand-drawn snakes and wooden ladders.
+- Play against 1–3 computer players or with friends on the same device (2–4 players).
+- Rules you can switch: roll again on a 6 (three 6s lose the turn), and needing the exact roll to land on 100.
+- Three boards, each with its own snakes and ladders: Village Fair (free), Jungle Temple (250 coins), Royal Palace (500 coins).
+- Upload: `dist/snakes-ladders-utsav.zip`. Covers: `snakes-ladders/marketing/` (rebuild with
+  `node tools/snakes-ladders-covers.js` while serving `snakes-ladders/` on port 8768).
+- Full Launch: set `CONFIG.rewardedAds = true` in `snakes-ladders/game.js`.
+
 ## Ludo Utsav (`ludo-utsav/`)
 Festive Ludo with a Diwali look: diya lamps on safe squares, rangoli yards, marigold garlands.
 - Play against 1–3 computer players (Easy or Smart) or with friends on the same device (2–4 players).

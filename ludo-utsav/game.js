@@ -539,7 +539,7 @@ function drawCards(t) {
     ctx.strokeStyle = "#fff"; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(ax, ay + ar * 0.05, ar * 0.42, 0.35, Math.PI - 0.35); ctx.stroke();
     if (pl.rank) { ctx.fillStyle = "#ffd23f"; ctx.font = `900 ${ar}px sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(["", "1st", "2nd", "3rd", "4th"][pl.rank], ax, ay - ar - 4); }
     // name + home count
-    const tx = ax + ar + (narrow ? 7 : 10), dieS = Math.min(cardH * (narrow ? 0.5 : 0.62), 56);
+    const tx = ax + ar + (narrow ? 7 : 10), dieS = narrow ? Math.min(cardH * 0.5, 42) : Math.min(cardH * 0.62, 56);
     const maxW = cardW - (tx - x) - dieS - (narrow ? 10 : 18);
     ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.fillStyle = "#fff";
     ctx.font = `bold ${narrow ? 13 : Math.min(17, cardH * 0.2)}px "Trebuchet MS", sans-serif`;

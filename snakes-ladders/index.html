@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Snakes &amp; Ladders Utsav</title>
+<meta name="claude:search" content="Snakes &amp; Ladders Utsav is a festive dice race board game: roll, climb ladders, dodge snakes and be first to square 100 against computer players or friends on one device. Hand-drawn cartoon snakes and wooden ladders on three themed boards with diya lamps and garlands. Also known as Saanp Seedi, Chutes and Ladders or Moksha Patam.">
+<!-- CrazyGames SDK v3: must load before game code -->
+<script src="https://sdk.crazygames.com/crazygames-sdk-v3.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div id="topbar">
+  <div id="logo">Snakes &amp; Ladders <span>Utsav</span></div>
+  <div id="status"></div>
+  <div class="tb-right">
+    <div class="pill"><i class="coin"></i><span id="coins">0</span></div>
+    <button id="muteBtn" class="icon-btn" aria-label="Sound on/off"></button>
+    <button id="menuBtn" class="icon-btn" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+  </div>
+</div>
+<div id="toast"></div>
+<div id="modal" class="hidden"><div class="card" id="card"></div></div>
+<script src="game.js"></script>
+</body>
+</html>
