@@ -112,6 +112,7 @@ const CONFIG = {
 };
 const SAVE_KEY = "ludoutsav_save_v1";
 const COVER = /[?&]cover/.test(location.search);
+const DEBUG = /[?&]debug/.test(location.search);
 
 // ---------------------------------------------------------------------------
 // CrazyGames SDK wrapper (safe when the SDK is missing or disabled)
@@ -405,6 +406,7 @@ async function roll() {
   let d = 1 + Math.floor(Math.random() * 6);
   // tutorial: the very first roll of a new player brings a token out
   if (G.tutorial && pl.human && G.tutStep === 0 && pl.tokens.every((q) => q < 0)) d = 6;
+  if (DEBUG && window.__rig) d = window.__rig(pl, G) || d;   // debug-only: scripted rolls for trailer recording
   G.dice = d; G.lastRoll[pl.color] = d; G.idleT = performance.now();
   if (G.tutorial && pl.human) { if (G.tutStep === 0) G.tutStep = 1; else if (G.tutStep === 2) finishTutorial(); }
   if (d === 6) {
@@ -1323,7 +1325,7 @@ async function boot() {
   }
   requestAnimationFrame(frame);
 }
-if (/[?&]debug/.test(location.search)) window.__lu = { get G() { return G; }, roll, moveToken, newMatch, save: () => save, showSetup, Snd, endMatch };
+if (DEBUG) window.__lu = { get G() { return G; }, roll, moveToken, newMatch, save: () => save, showSetup, Snd, endMatch };
 boot();
 })();
 
